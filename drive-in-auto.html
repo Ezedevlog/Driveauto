@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drive-In Auto Ltd | Your Trusted Auto Broker</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --graphite: #141414;
+    --steel: #1e1e1e;
+    --chrome: #d4d4d4;
+    --white: #f5f5f0;
+    --gold: #c8a84b;
+    --gold-dim: #9a7e37;
+    --red: #c0392b;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: linear-gradient(to bottom, rgba(10,10,10,.95), transparent);
+    backdrop-filter: blur(4px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: .12em;
+    color: var(--gold);
+  }
+  .nav-logo span { color: var(--white); }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a {
+    text-decoration: none; color: var(--chrome);
+    font-size: .8rem; letter-spacing: .18em; text-transform: uppercase;
+    transition: color .25s;
+  }
+  nav ul a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 3rem 6rem;
+    position: relative;
+    overflow: hidden;
+    background: var(--black);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 65% 40%, rgba(200,168,75,.07) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 20% 80%, rgba(192,57,43,.06) 0%, transparent 60%);
+  }
+  /* diagonal stripe pattern */
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,.012) 40px,
+      rgba(255,255,255,.012) 41px
+    );
+  }
+  .hero-line {
+    position: absolute; top: 0; left: 3rem;
+    width: 1px; height: 45%;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    animation: lineDrop 1.2s ease forwards;
+  }
+  @keyframes lineDrop {
+    from { height: 0; opacity: 0; }
+    to   { height: 45%; opacity: 1; }
+  }
+  .hero-badge {
+    position: absolute; top: 7rem; right: 3rem;
+    width: 110px; height: 110px; border-radius: 50%;
+    border: 1px solid var(--gold);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    animation: fadeIn 1.4s ease forwards;
+  }
+  .hero-badge .stars { color: var(--gold); font-size: .9rem; letter-spacing: .05em; }
+  .hero-badge .rating { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--gold); line-height: 1; }
+  .hero-badge .label { font-size: .55rem; letter-spacing: .2em; text-transform: uppercase; color: var(--chrome); margin-top: .2rem; }
+
+  .hero-eyebrow {
+    font-size: .75rem; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+    animation: slideUp .9s ease both; animation-delay: .2s;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 14vw, 12rem);
+    line-height: .92;
+    letter-spacing: .03em;
+    animation: slideUp .9s ease both; animation-delay: .35s;
+  }
+  .hero-title .outline {
+    -webkit-text-stroke: 1px var(--chrome);
+    color: transparent;
+  }
+  .hero-sub {
+    margin-top: 2rem; max-width: 480px;
+    font-size: 1rem; line-height: 1.7; color: var(--chrome);
+    animation: slideUp .9s ease both; animation-delay: .5s;
+  }
+  .hero-ctas {
+    display: flex; gap: 1rem; margin-top: 2.5rem;
+    animation: slideUp .9s ease both; animation-delay: .65s;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--black);
+    padding: .85rem 2.2rem; border: none; cursor: pointer;
+    font-family: 'Barlow', sans-serif; font-weight: 600;
+    font-size: .8rem; letter-spacing: .2em; text-transform: uppercase;
+    text-decoration: none;
+    transition: background .25s, transform .2s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-primary:hover { background: #e0be65; transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent; color: var(--white);
+    padding: .85rem 2.2rem; border: 1px solid rgba(255,255,255,.25); cursor: pointer;
+    font-family: 'Barlow', sans-serif; font-weight: 600;
+    font-size: .8rem; letter-spacing: .2em; text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color .25s, color .25s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(.9); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--gold);
+    padding: .7rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-flex; gap: 3rem;
+    animation: ticker 22s linear infinite;
+  }
+  .ticker span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: .95rem; letter-spacing: .15em;
+    color: var(--black);
+  }
+  .ticker span.dot { color: var(--black); opacity: .4; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 8rem 3rem;
+    background: var(--graphite);
+    position: relative;
+  }
+  .section-label {
+    font-size: .7rem; letter-spacing: .35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: .8rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1; margin-bottom: 4rem;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5px;
+  }
+  .service-card {
+    background: var(--steel);
+    padding: 2.5rem 2rem;
+    position: relative; overflow: hidden;
+    transition: background .3s;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--gold);
+    transition: height .4s ease;
+  }
+  .service-card:hover { background: #1a1a1a; }
+  .service-card:hover::before { height: 100%; }
+  .service-icon {
+    font-size: 2rem; margin-bottom: 1.2rem;
+    display: block;
+  }
+  .service-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem; letter-spacing: .05em;
+    margin-bottom: .7rem; color: var(--white);
+  }
+  .service-card p {
+    font-size: .88rem; line-height: 1.75; color: #aaa;
+  }
+
+  /* ── WHY US ── */
+  .why {
+    padding: 8rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .why-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  }
+  .stat-block {
+    border-top: 1px solid rgba(200,168,75,.3);
+    padding-top: 1.5rem;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem; color: var(--gold); line-height: 1;
+  }
+  .stat-label {
+    font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--chrome); margin-top: .4rem;
+  }
+  .why-text p {
+    font-size: .95rem; line-height: 1.85; color: #aaa; margin-bottom: 1.5rem;
+  }
+
+  /* ── PROCESS ── */
+  .process {
+    padding: 6rem 3rem;
+    background: var(--graphite);
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute; top: 2rem; left: 0; right: 0; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-dim), var(--gold-dim), transparent);
+  }
+  .step {
+    padding: 1rem 2rem 2rem;
+    position: relative;
+  }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem; color: var(--steel);
+    line-height: 1; position: relative;
+  }
+  .step-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .step h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem; letter-spacing: .05em; margin-bottom: .5rem;
+  }
+  .step p { font-size: .85rem; color: #888; line-height: 1.7; }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 8rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .contact-info h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1; margin-bottom: 2rem;
+  }
+  .info-row {
+    display: flex; align-items: flex-start; gap: 1.2rem;
+    margin-bottom: 1.8rem;
+    padding-bottom: 1.8rem;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-icon { color: var(--gold); font-size: 1.1rem; margin-top: .1rem; }
+  .info-text { font-size: .9rem; line-height: 1.7; color: var(--chrome); }
+  .info-text strong { display: block; color: var(--white); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; margin-bottom: .3rem; }
+
+  .contact-form {
+    background: var(--steel);
+    padding: 2.5rem;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  }
+  .contact-form h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; margin-bottom: 1.5rem; color: var(--gold);
+  }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--chrome); margin-bottom: .5rem;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%; background: var(--graphite);
+    border: 1px solid rgba(255,255,255,.08);
+    padding: .9rem 1rem; color: var(--white);
+    font-family: 'Barlow', sans-serif; font-size: .9rem;
+    outline: none; transition: border-color .25s;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-submit {
+    width: 100%; background: var(--gold); color: var(--black);
+    border: none; padding: 1rem;
+    font-family: 'Barlow', sans-serif; font-weight: 600;
+    font-size: .85rem; letter-spacing: .2em; text-transform: uppercase;
+    cursor: pointer; transition: background .25s;
+    margin-top: .5rem;
+  }
+  .form-submit:hover { background: #e0be65; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060606;
+    padding: 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(200,168,75,.2);
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; letter-spacing: .1em; color: var(--gold);
+  }
+  .footer-copy {
+    font-size: .78rem; color: #555; letter-spacing: .1em;
+  }
+  .footer-phone {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; color: var(--chrome); letter-spacing: .08em;
+  }
+
+  /* ── UTILS ── */
+  .highlight { color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    nav { padding: 1rem 1.5rem; }
+    .hero { padding: 0 1.5rem 5rem; }
+    .hero-badge { display: none; }
+    .services { padding: 5rem 1.5rem; }
+    .why { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+    .process { padding: 5rem 1.5rem; }
+    .steps::before { display: none; }
+    .contact { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Drive-In <span>Auto</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-badge">
+    <div class="stars">★★★★★</div>
+    <div class="rating">5.0</div>
+    <div class="label">Rated</div>
+  </div>
+
+  <p class="hero-eyebrow">Athi River · Kenya</p>
+  <h1 class="hero-title">
+    Drive-In<br>
+    <span class="outline">Auto</span><br>
+    Ltd
+  </h1>
+  <p class="hero-sub">Your trusted auto broker in Athi River. We connect you with the right vehicle at the right price — no hassle, no guesswork.</p>
+  <div class="hero-ctas">
+    <a href="#contact" class="btn-primary">Get in Touch</a>
+    <a href="tel:0722959890" class="btn-ghost">📞 Call Now</a>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span>Auto Broker</span><span class="dot">✦</span>
+    <span>Vehicle Sourcing</span><span class="dot">✦</span>
+    <span>5-Star Rated</span><span class="dot">✦</span>
+    <span>Athi River, Kenya</span><span class="dot">✦</span>
+    <span>Trusted Dealers</span><span class="dot">✦</span>
+    <span>Best Prices</span><span class="dot">✦</span>
+    <span>Drive-In Auto Ltd</span><span class="dot">✦</span>
+    <span>Auto Broker</span><span class="dot">✦</span>
+    <span>Vehicle Sourcing</span><span class="dot">✦</span>
+    <span>5-Star Rated</span><span class="dot">✦</span>
+    <span>Athi River, Kenya</span><span class="dot">✦</span>
+    <span>Trusted Dealers</span><span class="dot">✦</span>
+    <span>Best Prices</span><span class="dot">✦</span>
+    <span>Drive-In Auto Ltd</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <p class="section-label">What We Do</p>
+  <h2 class="section-title">Our <span class="highlight">Services</span></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">🔍</span>
+      <h3>Vehicle Sourcing</h3>
+      <p>Tell us what you need and we'll find it. We source cars, trucks, and SUVs from reputable dealers across Kenya and beyond.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📋</span>
+      <h3>Auto Brokerage</h3>
+      <p>We negotiate on your behalf to get you the best deal possible. Skip the dealership stress — let us handle the paperwork and bargaining.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔎</span>
+      <h3>Vehicle Inspection</h3>
+      <p>Before you commit, we verify the vehicle's condition, history, and value to make sure you're making a sound investment.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📂</span>
+      <h3>Transfer & Logbook</h3>
+      <p>We handle all the paperwork from NTSA transfers to logbook processing so ownership is smooth and stress-free.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💰</span>
+      <h3>Trade-In Support</h3>
+      <p>Looking to swap your current ride? We'll assess your vehicle's market value and help you upgrade with a fair trade-in offer.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🚗</span>
+      <h3>Fleet Consulting</h3>
+      <p>For businesses needing multiple vehicles, we provide end-to-end fleet acquisition consulting tailored to your budget and operations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="why-text">
+    <p class="section-label">Why Drive-In Auto</p>
+    <h2 class="section-title">Built on <span class="highlight">Trust</span></h2>
+    <p>At Drive-In Auto Ltd, we believe buying a car should be exciting — not exhausting. As an independent broker, we work for <em>you</em>, not the dealer. That means honest advice, transparent pricing, and deals structured entirely in your favour.</p>
+    <p>Located on Namanga Road in Athi River, we serve clients across the greater Nairobi region with a personal touch that big dealerships can't match. Our perfect 5-star rating is a testament to how seriously we take every client relationship.</p>
+    <a href="#contact" class="btn-primary" style="display:inline-block; margin-top:.5rem;">Start Your Search</a>
+  </div>
+  <div class="why-stats">
+    <div class="stat-block">
+      <div class="stat-num">5.0</div>
+      <div class="stat-label">Star Rating</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Client Focus</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">0</div>
+      <div class="stat-label">Hidden Fees</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">1<span style="font-size:2rem">Call</span></div>
+      <div class="stat-label">To Get Started</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <p class="section-label">How It Works</p>
+  <h2 class="section-title">Simple <span class="highlight">4-Step</span> Process</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-dot"></div>
+      <h4>01 — Tell Us</h4>
+      <p>Share your requirements: budget, vehicle type, preferred make. We listen and ask the right questions.</p>
+    </div>
+    <div class="step">
+      <div class="step-dot"></div>
+      <h4>02 — We Search</h4>
+      <p>Our network is activated. We find matches, verify condition and history, and shortlist the best options.</p>
+    </div>
+    <div class="step">
+      <div class="step-dot"></div>
+      <h4>03 — We Negotiate</h4>
+      <p>We broker the deal on your behalf — price, terms, and extras — ensuring maximum value for your money.</p>
+    </div>
+    <div class="step">
+      <div class="step-dot"></div>
+      <h4>04 — You Drive</h4>
+      <p>Paperwork done, keys in hand. We complete the transfer and you drive away with confidence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-info">
+    <p class="section-label">Find Us</p>
+    <h2 class="contact-info h2">Get In <span class="highlight">Touch</span></h2>
+    <br>
+    <div class="info-row">
+      <span class="info-icon">📍</span>
+      <div class="info-text">
+        <strong>Address</strong>
+        Ground Floor, Namanga Road<br>Athi River, Kenya
+      </div>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">📞</span>
+      <div class="info-text">
+        <strong>Phone</strong>
+        <a href="tel:0722959890" style="color:var(--gold); text-decoration:none;">0722 959 890</a>
+      </div>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">🕗</span>
+      <div class="info-text">
+        <strong>Business Hours</strong>
+        Monday – Friday: 08:00 – 17:00<br>
+        Saturday: 08:00 – 14:00<br>
+        Sunday: Closed
+      </div>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">⭐</span>
+      <div class="info-text">
+        <strong>Rating</strong>
+        5.0 / 5.0 on Google Maps
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <h3>Send a Message</h3>
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" placeholder="e.g. John Kamau">
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" placeholder="e.g. 0712 345 678">
+    </div>
+    <div class="form-group">
+      <label>I'm Looking For</label>
+      <select>
+        <option value="">— Select —</option>
+        <option>A Specific Vehicle</option>
+        <option>Budget Options Under KES 1M</option>
+        <option>Luxury / High-End</option>
+        <option>Commercial / Fleet</option>
+        <option>Trade-In Assessment</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Details / Budget</label>
+      <textarea placeholder="Tell us more about what you're looking for..."></textarea>
+    </div>
+    <button class="form-submit" onclick="alert('Thank you! We\'ll be in touch shortly.')">Send Enquiry →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Drive-In Auto Ltd</div>
+  <div class="footer-copy">© 2026 Drive-In Auto Ltd · Athi River, Kenya · All rights reserved</div>
+  <div class="footer-phone">0722 959 890</div>
+</footer>
+
+</body>
+</html>
